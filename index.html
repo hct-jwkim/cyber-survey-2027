@@ -130,6 +130,7 @@ const CONTACT_TEXT = "문의: 주식회사 에이치시티 김정욱 과장 (jwk
 
 /* ===================== 문항 정의 ===================== */
 const NEED = ["이미 요구받음","요구 예상"];
+const PRICE_OPTS = ["500만 원 미만","500만~1,000만 원","1,000만~1,500만 원","1,500만~2,000만 원","2,000만 원 이상","잘 모르겠음"];
 const OUTSRC = ["외부 기관에 의뢰 예정","외부 의뢰 검토 중"];
 const SVC_ROWS = [["sbom","SBOM 분석"],["fuzz","퍼징 시험"]];
 const rowsNeeded = a => SVC_ROWS.filter(([k]) => a.q3 && NEED.includes(a.q3[k]));
@@ -139,7 +140,8 @@ const Q = [
   {id:"q1", type:"profile", required:true, title:"회사명과 담당 업무를 알려 주세요.",
    meta:"회사명은 응답 분류에만 쓰며 외부에 공개하지 않습니다",
    roles:["사이버보안","SW 개발","전장 HW 개발","품질·인증","구매"]},
-  {id:"q2", type:"multi", required:true, title:"업무에서 주로 다루는 제품군을 선택해 주세요.",
+  {id:"q2", type:"single", required:true, title:"업무에서 주로 다루는 제품군을 선택해 주세요.",
+   meta:"여러 제품군을 다루시면 가장 많이 다루는 제품군 하나를 골라 주세요",
    options:["파워트레인·섀시 제어기(ECU)","게이트웨이","ADAS·카메라·레이더","인포테인먼트·클러스터","BMS·충전(OBC, EVCC 등)","텔레매틱스(TCU)","바디·편의 제어기","센서·액추에이터"], other:true},
   {id:"q3", type:"matrix", required:true, title:"납품 OEM으로부터 아래 항목을 요구받으셨나요?",
    note:"보안기능 시험, 모의해킹·TARA는 주식회사 에이치시티가 제공하지 않는 항목으로, 업계 현황 파악을 위해서만 여쭙니다.",
@@ -150,9 +152,9 @@ const Q = [
   {id:"q5", type:"matrix", required:true, title:"연간 예상 의뢰 건수는 어느 정도입니까?",
    meta:"제품·차종 단위 1건 기준", rowsFn:rowsOutsrc, cols:["1건","2~3건","4~5건","6건 이상","미정"], show:a=>rowsOutsrc(a).length>0},
   {id:"q6", type:"single", required:true, title:"SBOM 분석 1건(제품 1종)에 적정하다고 생각하는 비용은?",
-   meta:"부가세 별도", options:["500만 원 미만","500만~1,000만 원","1,000만~1,500만 원","1,500만 원 이상","잘 모르겠음"]},
+   meta:"부가세 별도", options:PRICE_OPTS},
   {id:"q7", type:"single", required:true, title:"퍼징 시험 1건(인터페이스 1종)에 적정하다고 생각하는 비용은?",
-   meta:"부가세 별도", options:["1,000만 원 미만","1,000만~1,500만 원","1,500만~2,000만 원","2,000만 원 이상","잘 모르겠음"]},
+   meta:"부가세 별도", options:PRICE_OPTS},
   {id:"q8", type:"multi", required:true, title:"퍼징 시험이 필요한 통신 인터페이스를 모두 선택해 주세요.",
    note:"현재 CAN/CAN FD를 우선 검토 중이며, 응답 결과를 바탕으로 대상 인터페이스 확대를 검토합니다.",
    options:["CAN","CAN FD","LIN","차량용 이더넷(100BASE-T1 / 1000BASE-T1)","DoIP(이더넷 기반 진단)","SOME/IP","Bluetooth","Wi-Fi","USB","셀룰러(LTE/5G)·V2X","퍼징 시험 필요 없음"], exclusive:"퍼징 시험 필요 없음", other:true},
