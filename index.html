@@ -134,7 +134,6 @@ const PRICE_OPTS = ["500만 원 미만","500만~1,000만 원","1,000만~1,500만
 const OUTSRC = ["외부 기관에 의뢰 예정","외부 의뢰 검토 중"];
 const SVC_ROWS = [["sbom","SBOM 분석"],["fuzz","퍼징 시험"]];
 const rowsNeeded = a => SVC_ROWS.filter(([k]) => a.q3 && NEED.includes(a.q3[k]));
-const rowsOutsrc = a => rowsNeeded(a).filter(([k]) => a.q4 && OUTSRC.includes(a.q4[k]));
 
 const Q = [
   {id:"q1", type:"profile", required:true, title:"회사명과 담당 업무를 알려 주세요.",
@@ -149,8 +148,8 @@ const Q = [
    cols:["이미 요구받음","요구 예상","해당 없음·모름"]},
   {id:"q4", type:"matrix", required:true, title:"해당 시험은 어떻게 수행하실 계획입니까?",
    rowsFn:rowsNeeded, cols:[...OUTSRC,"자체 수행(툴 직접 구매·보유)"], show:a=>rowsNeeded(a).length>0},
-  {id:"q5", type:"matrix", required:true, title:"연간 예상 의뢰 건수는 어느 정도입니까?",
-   meta:"제품·차종 단위 1건 기준", rowsFn:rowsOutsrc, cols:["1건","2~3건","4~5건","6건 이상","미정"], show:a=>rowsOutsrc(a).length>0},
+  {id:"q5", type:"matrix", required:true, title:"연간 예상 시험 건수는 어느 정도입니까?",
+   meta:"외부 의뢰·자체 수행 포함, 제품·차종 단위 1건 기준", rowsFn:rowsNeeded, cols:["1건","2~3건","4~5건","6건 이상","미정"], show:a=>rowsNeeded(a).length>0},
   {id:"q6", type:"single", required:true, title:"SBOM 분석 1건(제품 1종)에 적정하다고 생각하는 비용은?",
    meta:"부가세 별도", options:PRICE_OPTS},
   {id:"q7", type:"single", required:true, title:"퍼징 시험 1건(인터페이스 1종)에 적정하다고 생각하는 비용은?",
