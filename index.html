@@ -258,7 +258,7 @@ function render(){
     body += `<div class="field"><label for="f_email">이메일<em>*</em></label>
       <input type="email" id="f_email" value="${esc(v.email||"")}" maxlength="100" inputmode="email" autocomplete="email" placeholder="name@company.com"></div>
       <div class="opts">
-        <button type="button" class="opt multi" data-c="privacy" aria-pressed="${!!v.privacy}"><span class="mark"></span><span>[필수] 개인정보 수집·이용 동의<small>항목: 이메일 · 목적: 서비스 개시 안내 발송 · 보유: 수집일로부터 1년(목적 달성 시 즉시 파기) · 거부할 수 있으며, 거부 시 안내 메일을 받을 수 없습니다.</small></span></button>
+        <button type="button" class="opt multi" data-c="privacy" aria-pressed="${!!v.privacy}"><span class="mark"></span><span>[필수] 개인정보 수집·이용 동의<small>항목: 이메일 · 목적: 서비스 개시 안내 발송 · 보유: 수집일로부터 1년 또는 서비스 개시 안내 메일 발송 시점 중 먼저 도래하는 때까지(발송 후 즉시 파기) · 거부할 수 있으며, 거부 시 안내 메일을 받을 수 없습니다.</small></span></button>
         <button type="button" class="opt multi" data-c="marketing" aria-pressed="${!!v.marketing}"><span class="mark"></span><span>[필수] 광고성 정보(서비스 안내) 이메일 수신 동의<small>언제든 수신을 거부할 수 있습니다.</small></span></button>
       </div>
       <div class="hp" aria-hidden="true"><label>홈페이지<input type="text" id="hp" tabindex="-1" autocomplete="off"></label></div>`;
