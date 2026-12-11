@@ -157,7 +157,7 @@ const Q = [
    note:"현재 CAN/CAN FD를 우선 검토 중이며, 응답 결과를 바탕으로 대상 인터페이스 확대를 검토합니다.",
    options:["CAN","CAN FD","Bluetooth (Classic)","Bluetooth LE","IPv4 (이더넷 기반 IP 통신)","퍼징 시험 필요 없음"], exclusive:"퍼징 시험 필요 없음"},
   {id:"q9", type:"single", required:true, title:"납품 OEM은 외부 기관의 시험 결과를 어떤 형태로 인정합니까?",
-   options:["OEM이 지정한 기관(또는 형식)의 결과만 인정","공인 시험기관 성적서 필요","기관·형식 무관(보고서만 있으면 됨)","아직 기준을 모름"]},
+   options:["OEM이 지정한 기관(또는 형식)의 결과만 인정","공인 시험기관 성적서 필요","기관·형식 무관(시험성적서만 있으면 됨)","아직 기준을 모름"]},
   {id:"q10", type:"single", required:true, title:"서비스가 개시되면 안내 메일을 받으시겠습니까?",
    options:["네, 받겠습니다","아니요 (바로 제출)"]},
   {id:"q11", type:"optin", required:true, title:"안내받으실 이메일을 입력해 주세요.",
@@ -195,7 +195,7 @@ function renderIntro(){
     <div class="svc"><b>퍼징 시험</b><span>제어기 통신 인터페이스(CAN/CAN FD 우선)에 비정상 입력을 넣어 오동작·멈춤 여부를 확인하고 결과보고서를 제공합니다.</span></div>
     <p class="scope"><b>제공하지 않는 항목:</b> 보안기능 시험, 모의해킹, TARA, CSMS 컨설팅</p>
     <div class="chips"><span>약 2분</span><span>로그인 불필요</span><span>회사별 응답 비공개</span></div>
-    <div class="note">응답은 집계·분류에만 사용하며 회사별 내용은 외부에 공개하지 않습니다.<br>사이버보안 담당자가 아니시면 담당자께 이 설문을 전달해 주시면 감사하겠습니다.</div>
+    <div class="note">응답 내용은 수요 파악을 위한 통계 목적으로만 사용하며, 회사별 응답은 외부에 공개하거나 제3자에게 제공하지 않습니다.<br>사이버보안 담당자가 아니시면 담당자께 이 설문을 전달해 주시면 감사하겠습니다.</div>
     <div class="contact">${esc(CONTACT_TEXT)}</div>
   </section>`;
   footIn.innerHTML = `<button class="btn" id="startBtn">시작하기</button>`;
